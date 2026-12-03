@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f7f8fa">
+<title>관리자 로그인 | 라인앤클린</title>
+<script>try{var t=localStorage.getItem("lineclean-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<main class="login-page">
+  <div class="login-card">
+    <a class="logo" href="index.html" aria-label="라인앤클린 홈"><img class="ll" src="assets/logo-light.png" alt="LINE&CLEAN"><img class="ld" src="assets/logo-dark.png" alt="LINE&CLEAN"></a>
+    <h1>관리자 로그인</h1>
+    <p class="login-sub">접수된 견적 요청은 로그인 후 확인할 수 있습니다.</p>
+    <form id="lf" class="login-form" novalidate>
+      <label>이메일<input id="email" name="email" type="email" inputmode="email" autocomplete="username" required placeholder="admin@example.com"></label>
+      <label>비밀번호<input id="password" name="password" type="password" autocomplete="current-password" required placeholder="비밀번호를 입력해 주세요"></label>
+      <div id="msg" class="msg" hidden role="alert"></div>
+      <button class="btn primary submit-btn" id="loginBtn" type="submit">로그인</button>
+    </form>
+    <a class="login-back" href="index.html">← 사이트로 돌아가기</a>
+  </div>
+</main>
+<script src="config.js"></script>
+<script src="api.js"></script>
+<script src="login.js"></script>
+</body>
+</html>

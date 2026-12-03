@@ -1,7 +1,6 @@
 const PHONE = "01040647867";
 const $ = s => document.querySelector(s);
 const FIELDS = [["name","이름"],["phone","연락처"],["addr","주소"],["size","면적(평)"],["freq","청소 주기"],["start","희망 시작일"],["note","요청 사항"]];
-let db = null, me = null, items = [], unsub = null;
 
 /* 테마: 기본값은 시스템 설정을 따르며, 사용자가 원하면 라이트/다크로 고정할 수 있습니다. */
 const themeModes = ["system", "light", "dark"];
@@ -37,38 +36,29 @@ function show(el, cls, html){ el.hidden = false; el.className = "msg " + cls; el
 function plainText(d){ return "[라인앤클린 정기청소 견적 요청]\n" + FIELDS.map(([k,l]) => l + ": " + (d[k] || "-")).join("\n"); }
 function esc(s){ return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
 
-(async () => {
-  try {
-    const user = await claude.use("user");
-    db = await claude.use("db");
-    if (user && db) {
-      me = await user.id();
-      if (await user.canEdit()) $("#adminBtn").hidden = false;
-    }
-  } catch (e) { db = null; }
-})();
-
 $("#qf").addEventListener("submit", async e => {
   e.preventDefault();
   const f = e.target, d = Object.fromEntries(new FormData(f));
-  d.id = "q" + Date.now().toString(36); d.createdAt = Date.now(); d.status = "new";
   const out = $("#result"), btn = $("#sendBtn");
+  const okMsg = "정기청소 견적 요청이 접수되었습니다. 확인 후 연락드리겠습니다.";
+  if (d.website) { show(out, "ok", okMsg); f.reset(); return; } /* 스팸 방지용 숨김 칸이 채워진 경우 */
   btn.disabled = true;
   btn.textContent = "요청을 처리하고 있습니다...";
   let saved = false;
-  if (db && me) {
+  if (window.LC && LC.ready) {
     try {
-      const ref = db.collection("quotes").doc(me);
-      const snap = await ref.get();
-      const prev = snap.exists ? (snap.data().items || []) : [];
-      await ref.set({ items: [d, ...prev] });
+      await LC.insertQuote({
+        name: d.name.trim(), phone: d.phone.trim(), addr: d.addr.trim(),
+        size: String(d.size).trim(), freq: d.freq,
+        start_date: d.start || null, note: (d.note || "").trim() || null
+      });
       saved = true;
     } catch (err) { saved = false; }
   }
   btn.disabled = false;
   btn.innerHTML = '견적 요청 보내기 <span>→</span>';
   if (saved) {
-    show(out, "ok", "정기청소 견적 요청이 접수되었습니다. 확인 후 연락드리겠습니다.");
+    show(out, "ok", okMsg);
     f.reset();
   } else {
     const text = plainText(d);
@@ -82,42 +72,6 @@ $("#qf").addEventListener("submit", async e => {
     };
   }
 });
-
-function render(){
-  const list = $("#list");
-  const open = items.filter(i => i.status !== "done").length;
-  $("#count").textContent = "전체 " + items.length + "건 · 미확인 " + open + "건";
-  if (!items.length) { list.innerHTML = '<div class="msg">아직 접수된 요청이 없습니다.</div>'; return; }
-  list.innerHTML = items.map(i => {
-    const dt = new Date(i.createdAt).toLocaleString("ko-KR");
-    const rows = FIELDS.map(([k,l]) => i[k] ? "<dt>" + l + "</dt><dd>" + esc(i[k]) + "</dd>" : "").join("");
-    return '<article class="q' + (i.status === "done" ? " done" : "") + '"><div class="top"><span>' + esc(dt) + '</span>' +
-      '<button class="btn ghost" data-uid="' + esc(i.uid) + '" data-id="' + esc(i.id) + '">' + (i.status === "done" ? "미확인으로 되돌리기" : "확인 완료") + '</button></div>' +
-      '<h3>' + esc(i.name || "") + '</h3><dl>' + rows + '</dl></article>';
-  }).join("");
-}
-
-function startAdmin(){
-  if (!db || unsub) return;
-  const timer = setTimeout(() => { $("#count").textContent = "불러오는 데 시간이 걸리고 있습니다."; }, 10000);
-  unsub = db.collection("quotes").onSnapshot(snap => {
-    clearTimeout(timer);
-    items = [];
-    snap.docs.forEach(doc => (doc.data().items || []).forEach(i => items.push({ ...i, uid: doc.id })));
-    items.sort((a, b) => b.createdAt - a.createdAt);
-    render();
-  }, () => { clearTimeout(timer); $("#count").textContent = "목록을 불러오지 못했습니다. 관리자 계정으로 열었는지 확인해 주세요."; });
-}
-
-$("#adminBtn").onclick = () => { $("#site").style.display = "none"; $("#admin").style.display = "block"; startAdmin(); };
-$("#backBtn").onclick = () => { $("#admin").style.display = "none"; $("#site").style.display = "block"; };
-$("#list").addEventListener("click", async e => {
-  const b = e.target.closest("button[data-id]"); if (!b) return;
-  const uid = b.dataset.uid, id = b.dataset.id;
-  const mine = items.filter(i => i.uid === uid).map(({ uid: _u, ...r }) => r.id === id ? { ...r, status: r.status === "done" ? "new" : "done" } : r);
-  try { await db.collection("quotes").doc(uid).set({ items: mine }); } catch (_) { alert("상태를 바꾸지 못했습니다."); }
-});
-
 
 /* 스크롤 시 요소가 부드럽게 디졸브되며 나타나는 효과 */
 (function initScrollDissolve() {

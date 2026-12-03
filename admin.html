@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f7f8fa">
+<title>견적 요청 관리 | 라인앤클린</title>
+<script>try{var t=localStorage.getItem("lineclean-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<header class="adm-top">
+  <div class="wrap adm-top-in">
+    <a class="logo" href="admin.html" aria-label="관리자 홈"><img class="ll" src="assets/logo-light.png" alt="LINE&CLEAN"><img class="ld" src="assets/logo-dark.png" alt="LINE&CLEAN"></a>
+    <div class="adm-actions">
+      <span class="adm-who" id="who"></span>
+      <a class="btn ghost" href="index.html">사이트 보기</a>
+      <button class="btn ghost" id="logoutBtn" type="button">로그아웃</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap adm-main">
+  <div class="adm-title">
+    <div>
+      <h1>견적 요청 관리</h1>
+      <p id="updated" aria-live="polite">불러오는 중...</p>
+    </div>
+    <button class="btn ghost" id="refreshBtn" type="button">새로고침</button>
+  </div>
+
+  <div class="adm-stats" id="stats" role="group" aria-label="상태별 보기">
+    <button type="button" class="stat" data-filter="new"><b id="nNew">0</b><span>신규</span></button>
+    <button type="button" class="stat" data-filter="contacted"><b id="nContacted">0</b><span>상담중</span></button>
+    <button type="button" class="stat" data-filter="done"><b id="nDone">0</b><span>완료</span></button>
+    <button type="button" class="stat" data-filter="all"><b id="nAll">0</b><span>전체</span></button>
+  </div>
+
+  <label class="adm-search"><span class="sr">검색</span><input id="search" type="search" placeholder="이름, 연락처, 주소로 검색" autocomplete="off"></label>
+
+  <div id="list" class="adm-list" aria-live="polite"></div>
+</main>
+
+<script src="config.js"></script>
+<script src="api.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+/* 관리자 · 로그인 페이지 (style.css의 색상 토큰을 그대로 사용) */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* 로그인 */
+.login-page{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:28px 18px}
+.login-card{width:min(100%,400px);padding:34px 30px 26px;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+.login-card .logo img{height:34px}
+.login-card h1{font-size:24px;letter-spacing:-1px;margin:26px 0 6px;line-height:1.35}
+.login-sub{margin:0 0 22px;color:var(--muted);font-size:13px}
+.login-form{display:grid;gap:15px}
+.login-form .msg{margin:0}
+.login-back{display:block;margin-top:20px;text-align:center;color:var(--muted);font-size:13px;text-decoration:none}
+.login-back:hover{color:var(--ink)}
+
+/* 관리자 상단 */
+.adm-top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.adm-top-in{min-height:66px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.adm-top .logo img{height:30px}
+.adm-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.adm-who{font-size:12px;color:var(--muted);margin-right:4px;overflow-wrap:anywhere}
+.adm-actions .btn,.adm-title .btn{min-height:40px;padding:8px 14px;font-size:13px;white-space:nowrap;flex:none}
+.adm-main{padding-top:32px;padding-bottom:72px}
+.adm-title{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:20px}
+.adm-title h1{font-size:clamp(24px,3vw,32px);letter-spacing:-1.2px;line-height:1.3;margin:0}
+.adm-title p{margin:4px 0 0;color:var(--muted);font-size:13px}
+
+/* 상태별 개수 (누르면 해당 상태만 보기) */
+.adm-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.stat{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:12px;color:var(--ink);font:inherit;text-align:left;cursor:pointer;transition:border-color .18s,background .18s}
+.stat b{font-size:26px;font-weight:800;letter-spacing:-1px;line-height:1.2}
+.stat span{font-size:13px;color:var(--muted);font-weight:600}
+.stat:hover{border-color:var(--accent)}
+.stat[aria-pressed="true"]{border-color:var(--brand-2);background:var(--surface-2)}
+.stat[aria-pressed="true"] span{color:var(--ink)}
+.adm-search{display:block;margin-bottom:18px}
+.adm-search input{width:100%;min-height:48px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:400 14px "Noto Sans KR",sans-serif}
+.adm-search input:focus{outline:0;border-color:var(--brand-2);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand-2) 13%,transparent)}
+
+/* 견적 카드 */
+.adm-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:14px;align-items:start}
+.req{display:grid;gap:14px;padding:20px;background:var(--surface);border:1px solid var(--line);border-radius:14px}
+.req[data-status="new"]{border-color:var(--brand-2)}
+.req[data-status="done"]{opacity:.72}
+.req-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.req-head h3{margin:0;font-size:18px;letter-spacing:-.4px;line-height:1.4;overflow-wrap:anywhere}
+.req-time{margin:2px 0 0;font-size:12px;color:var(--muted)}
+.badge{flex:0 0 auto;padding:4px 11px;border-radius:99px;font-size:12px;font-weight:700;border:1px solid var(--line);background:var(--surface-2);color:var(--muted)}
+.badge.s-new{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+.badge.s-contacted{border-color:#c89b65;color:#a8742f}
+:root[data-theme="dark"] .badge.s-contacted{color:#e0b982}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .badge.s-contacted{color:#e0b982}}
+.req-info{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;margin:0;font-size:14px}
+.req-info>div{min-width:0}
+.req-info .wide{grid-column:1/-1}
+.req-info dt{font-size:12px;color:var(--muted);margin-bottom:1px}
+.req-info dd{margin:0;overflow-wrap:anywhere}
+.req-info dd.pre{white-space:pre-wrap}
+.req-info a{font-weight:700;text-decoration:none}
+.req-info a:hover{text-decoration:underline}
+.req-memo{gap:6px;font-size:12px;color:var(--muted);font-weight:600}
+.req-memo textarea{min-height:60px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:400 13px/1.6 "Noto Sans KR",sans-serif;resize:vertical}
+.req-memo textarea:focus{outline:0;border-color:var(--brand-2);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand-2) 13%,transparent)}
+.req-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding-top:14px;border-top:1px solid var(--line)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.seg button{min-height:40px;padding:8px 14px;border:0;background:transparent;color:var(--muted);font:700 13px "Noto Sans KR",sans-serif;cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--brand);color:var(--on-brand)}
+.req-links{display:flex;gap:6px;flex-wrap:wrap}
+.req-links .btn{min-height:40px;padding:8px 13px;font-size:13px}
+.req-links .btn:hover{transform:none}
+.btn.danger{color:#c0584a}
+.btn.danger:hover{border-color:#c0584a}
+.adm-empty{grid-column:1/-1;padding:44px 20px;text-align:center;border:1px dashed var(--line);border-radius:14px;color:var(--muted)}
+.adm-empty b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
+.adm-empty p{margin:0;font-size:14px}
+
+@media(max-width:700px){
+  .adm-top-in{flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+  .adm-who{display:none}
+  .adm-stats{grid-template-columns:repeat(2,1fr)}
+  .adm-title{align-items:center}
+  .req{padding:17px}
+}
+@media(max-width:430px){
+  .login-card{padding:28px 20px 22px}
+  .req-actions{flex-direction:column;align-items:stretch}
+  .seg{display:grid;grid-template-columns:repeat(3,1fr)}
+  .req-links{display:grid;grid-template-columns:repeat(3,1fr)}
+}
