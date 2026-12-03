@@ -18,6 +18,7 @@
   }
 
   function toLogin() { location.replace("login.html"); }
+  const reveal = () => document.documentElement.classList.remove("chk");
 
   function render() {
     const c = { new: 0, contacted: 0, done: 0 };
@@ -128,11 +129,13 @@
 
   (async () => {
     if (!window.LC || !LC.ready) {
+      reveal();
       $("#updated").textContent = "";
       $("#list").innerHTML = '<div class="adm-empty"><b>Supabase 연결 정보가 아직 설정되지 않았습니다.</b><p>config.js에 Project URL과 anon key를 입력해 주세요.</p></div>';
       return;
     }
     if (!(await LC.getToken())) { toLogin(); return; }
+    reveal();
     const s = LC.session(); if (s && s.email) $("#who").textContent = s.email;
     await load(false);
     setInterval(() => {

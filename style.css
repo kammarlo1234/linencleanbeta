@@ -174,3 +174,9 @@ label textarea{min-height:82px;padding:10px 12px}
 /* 스팸 방지용 숨김 입력칸 */
 .hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
 .admin-link{color:inherit;opacity:.6;text-decoration:none}.admin-link:hover{opacity:1;text-decoration:underline}
+
+/* 아이폰(Safari): 날짜 입력칸이 옆으로 길어지는 문제 방지 */
+.quote-form label{min-width:0}
+label input[type="date"]{-webkit-appearance:none;appearance:none;display:block;width:100%;min-width:0;max-width:100%;text-align:left}
+label input[type="date"]::-webkit-date-and-time-value{text-align:left;min-height:1.5em}
+label input[type="date"]::-webkit-datetime-edit{padding:0}

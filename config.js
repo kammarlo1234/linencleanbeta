@@ -9,6 +9,6 @@
      Authentication 설정에서 "Allow new users to sign up"(신규 가입 허용)을 꺼 주세요.
 */
 window.LC_CONFIG = {
-  SUPABASE_URL: "https://fdyraaqfufbztvrrjepv.supabase.co",
-  SUPABASE_ANON_KEY: "sb_publishable_q9mvsKT7u5nzDLq6lryfPA_yzjgwkAl"
+  SUPABASE_URL: "여기에 Project URL 입력",
+  SUPABASE_ANON_KEY: "여기에 anon(publishable) key 입력"
 };
